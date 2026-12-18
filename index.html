@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internships | Tarang Learning Collective</title>
+  <meta name="description" content="Search and filter open internships at Tarang Learning Collective.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to internships</a>
+
+  <header class="site-header">
+    <p class="org">Tarang Learning Collective</p>
+    <h1>Internships</h1>
+    <p class="lead">Remote, hybrid and on-site roles for students. Search by role or skill.</p>
+  </header>
+
+  <main>
+    <!-- The form never submits: JavaScript filters as you type. role="search" names the landmark. -->
+    <form class="filters" role="search" aria-label="Filter internships" novalidate>
+      <div class="field">
+        <label for="q">Search by role or skill</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. SQL, Figma, writer">
+      </div>
+      <div class="field">
+        <label for="domain">Domain</label>
+        <select id="domain" name="domain">
+          <option value="all">All domains</option>
+          <!-- app.js adds one option per domain -->
+        </select>
+      </div>
+      <fieldset class="field">
+        <legend>Work mode</legend>
+        <div class="radios">
+          <label><input type="radio" name="mode" value="all" checked> Any</label>
+          <label><input type="radio" name="mode" value="Remote"> Remote</label>
+          <label><input type="radio" name="mode" value="Hybrid"> Hybrid</label>
+          <label><input type="radio" name="mode" value="On-site"> On-site</label>
+        </div>
+      </fieldset>
+    </form>
+
+    <!-- aria-live reads the new count after each filter change, e.g. "6 internships". -->
+    <p id="count" class="count" aria-live="polite"></p>
+
+    <section id="results" aria-labelledby="results-heading" tabindex="-1">
+      <h2 id="results-heading" class="visually-hidden">Results</h2>
+      <div id="state" class="state" hidden></div>
+      <ul id="list" class="cards"></ul>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <li class="card">
+      <div class="card-header">
+        <span class="domain"></span>
+        <span class="mode-location"></span>
+      </div>
+      <h3 class="title"></h3>
+      <ul class="skills" aria-label="Required skills"></ul>
+      <div class="card-meta">
+        <span class="openings"></span>
+        <span class="apply-by"></span>
+      </div>
+      <button type="button" class="details-btn">View details</button>
+    </li>
+  </template>
+
+  <dialog id="details" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <h2 id="dialog-title"></h2>
+        <button type="button" id="close-dialog" class="close-btn" aria-label="Close details">Close</button>
+      </div>
+      <p id="dialog-meta" class="dialog-meta"></p>
+      <p id="dialog-summary" class="dialog-summary"></p>
+      <h3>Required Skills</h3>
+      <ul id="dialog-skills" class="skills"></ul>
+      <dl id="dialog-extra" class="dialog-extra"></dl>
+    </div>
+  </dialog>
+
+  <footer class="site-footer"><p>Fictional organisation and data for an EdVyro practice task.</p></footer>
+
+  <script src="filter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
