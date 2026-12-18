@@ -26,7 +26,7 @@ let lastFocusedButton = null;
 async function loadInternships() {
   showState('loading');
   try {
-    const response = await fetch('data/internships.json');
+    const response = await fetch('internships.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const body = await response.json();
     all = body.internships || [];
